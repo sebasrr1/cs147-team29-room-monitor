@@ -1,0 +1,11 @@
+.pio/
+.vscode/
+secrets.h
+include/secrets.h
+*.env
+.env*
+flows_cred.json
+.flows_cred.json.backup
+.config.*.json
+room-monitor-history.jsonl
+room-monitor-status.jsonl
