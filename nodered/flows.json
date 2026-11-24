@@ -1,0 +1,430 @@
+[
+  {
+    "id": "2900c1d2e3b40001",
+    "type": "tab",
+    "label": "Room Monitor T29",
+    "disabled": false,
+    "info": "Project vertical slice dashboard"
+  },
+  {
+    "id": "2900c1d2e3b40010",
+    "type": "ui-base",
+    "name": "IoT@UCI",
+    "path": "/room-dashboard",
+    "appIcon": "",
+    "includeClientData": true,
+    "acceptsClientConfig": [
+      "ui-notification",
+      "ui-control"
+    ],
+    "showPathInSidebar": false,
+    "headerContent": "page",
+    "navigationStyle": "default",
+    "titleBarStyle": "default",
+    "showReconnectNotification": true,
+    "notificationDisplayTime": 1,
+    "showDisconnectNotification": true,
+    "allowInstall": false
+  },
+  {
+    "id": "2900c1d2e3b40011",
+    "type": "ui-theme",
+    "name": "IoT@UCI theme",
+    "colors": {
+      "surface": "#0064a4",
+      "primary": "#0064a4",
+      "bgPage": "#f8fafc",
+      "groupBg": "#ffffff",
+      "groupOutline": "#e2e8f0"
+    },
+    "sizes": {
+      "density": "default",
+      "pagePadding": "12px",
+      "groupGap": "12px",
+      "groupBorderRadius": "6px",
+      "widgetGap": "12px"
+    }
+  },
+  {
+    "id": "2900c1d2e3b40012",
+    "type": "ui-page",
+    "name": "Room Monitor T29",
+    "ui": "2900c1d2e3b40010",
+    "path": "/room",
+    "icon": "cloud",
+    "layout": "grid",
+    "theme": "2900c1d2e3b40011",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": 0,
+        "cols": 3
+      },
+      {
+        "name": "Tablet",
+        "px": 576,
+        "cols": 6
+      },
+      {
+        "name": "Small Desktop",
+        "px": 768,
+        "cols": 9
+      },
+      {
+        "name": "Desktop",
+        "px": 1024,
+        "cols": 12
+      }
+    ],
+    "order": 1,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "2900c1d2e3b40013",
+    "type": "ui-group",
+    "name": "Device T29",
+    "page": "2900c1d2e3b40012",
+    "width": 6,
+    "height": 1,
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "2900c1d2e3b40014",
+    "type": "ui-group",
+    "name": "History",
+    "page": "2900c1d2e3b40012",
+    "width": 6,
+    "height": 1,
+    "order": 2,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "2900c1d2e3b40021",
+    "type": "tls-config",
+    "name": "Verify broker (system CAs)",
+    "cert": "",
+    "key": "",
+    "ca": "",
+    "certname": "",
+    "keyname": "",
+    "caname": "",
+    "servername": "",
+    "verifyservercert": true,
+    "alpnprotocol": ""
+  },
+  {
+    "id": "2900c1d2e3b40020",
+    "type": "mqtt-broker",
+    "name": "EMQX Serverless",
+    "broker": "YOUR-EMQX-DEPLOYMENT.emqxsl.com",
+    "port": "8883",
+    "tls": "2900c1d2e3b40021",
+    "clientid": "",
+    "autoConnect": false,
+    "usetls": true,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthRetain": "false",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closeRetain": "false",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willRetain": "false",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "2900c1d2e3b40102",
+    "type": "mqtt in",
+    "z": "2900c1d2e3b40001",
+    "name": "telemetry",
+    "topic": "iot/T29/room/telemetry",
+    "qos": "1",
+    "datatype": "json",
+    "broker": "2900c1d2e3b40020",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 150,
+    "y": 120,
+    "wires": [
+      [
+        "2900c1d2e3b40109",
+        "2900c1d2e3b40111"
+      ]
+    ]
+  },
+  {
+    "id": "2900c1d2e3b40109",
+    "type": "debug",
+    "z": "2900c1d2e3b40001",
+    "name": "raw telemetry",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 370,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "2900c1d2e3b4010a",
+    "type": "mqtt in",
+    "z": "2900c1d2e3b40001",
+    "name": "status (Last Will)",
+    "topic": "iot/T29/room/status",
+    "qos": "1",
+    "datatype": "utf8",
+    "broker": "2900c1d2e3b40020",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 150,
+    "y": 320,
+    "wires": [
+      [
+        "2900c1d2e3b4010b",
+        "2900c1d2e3b4010c"
+      ]
+    ]
+  },
+  {
+    "id": "2900c1d2e3b4010b",
+    "type": "ui-text",
+    "z": "2900c1d2e3b40001",
+    "group": "2900c1d2e3b40013",
+    "order": 1,
+    "width": 6,
+    "height": 1,
+    "name": "Device status text",
+    "label": "Device status",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 400,
+    "y": 300,
+    "wires": []
+  },
+  {
+    "id": "2900c1d2e3b4010c",
+    "type": "function",
+    "z": "2900c1d2e3b40001",
+    "name": "Offline transition",
+    "func": "const state = String(msg.payload).trim().toLowerCase();\nif (state !== \"online\" && state !== \"offline\") return null;\nconst previous = context.get(\"state\");\ncontext.set(\"state\", state);\nif (state !== \"offline\" || previous === \"offline\") return null;\nreturn { payload: \"ALERT: device offline at \" + new Date().toLocaleTimeString() };",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 400,
+    "y": 360,
+    "wires": [
+      [
+        "2900c1d2e3b4010d",
+        "2900c1d2e3b4010e"
+      ]
+    ]
+  },
+  {
+    "id": "2900c1d2e3b4010d",
+    "type": "ui-notification",
+    "z": "2900c1d2e3b40001",
+    "ui": "2900c1d2e3b40010",
+    "position": "top right",
+    "colorDefault": false,
+    "color": "#c62828",
+    "displayTime": "0",
+    "showCountdown": false,
+    "outputs": 1,
+    "allowDismiss": true,
+    "dismissText": "Dismiss",
+    "allowConfirm": false,
+    "confirmText": "Confirm",
+    "raw": false,
+    "className": "",
+    "name": "Offline alert (stays until dismissed)",
+    "x": 680,
+    "y": 340,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "2900c1d2e3b4010e",
+    "type": "debug",
+    "z": "2900c1d2e3b40001",
+    "name": "alerts",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 650,
+    "y": 400,
+    "wires": []
+  },
+  {
+    "id": "2900c1d2e3b40111",
+    "type": "function",
+    "z": "2900c1d2e3b40001",
+    "x": 350,
+    "y": 185,
+    "name": "Read telemetry fields",
+    "func": "const data = msg.payload;\nif (!data || !Number.isFinite(data.temp_c)) return null;\nconst labels = { comfortable: \"Room is comfortable\", use_fan: \"Use a fan\", open_window_if_safe: \"Open a window if safe\" };\nreturn [\n    { payload: data.temp_c, topic: \"Room temperature\" },\n    { payload: labels[data.advice] || \"No recommendation\" },\n    { payload: JSON.stringify({ received_at: new Date().toISOString(), ...data }) }\n];",
+    "outputs": 3,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "wires": [
+      [
+        "2900c1d2e3b40112",
+        "2900c1d2e3b40113"
+      ],
+      [
+        "2900c1d2e3b40114"
+      ],
+      [
+        "2900c1d2e3b40115"
+      ]
+    ]
+  },
+  {
+    "id": "2900c1d2e3b40112",
+    "type": "ui-gauge",
+    "z": "2900c1d2e3b40001",
+    "x": 650,
+    "y": 145,
+    "group": "2900c1d2e3b40013",
+    "name": "Temperature",
+    "order": 2,
+    "width": 6,
+    "height": 3,
+    "title": "Temperature",
+    "units": "\u00b0C",
+    "value": "payload",
+    "valueType": "msg",
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "min": 0,
+    "max": 50,
+    "segments": [
+      {
+        "from": "0",
+        "color": "#24866b"
+      },
+      {
+        "from": "28",
+        "color": "#c45532"
+      }
+    ],
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "2900c1d2e3b40113",
+    "type": "ui-chart",
+    "z": "2900c1d2e3b40001",
+    "x": 660,
+    "y": 185,
+    "group": "2900c1d2e3b40014",
+    "name": "Temperature history",
+    "label": "Temperature history (\u00b0C)",
+    "order": 1,
+    "width": 6,
+    "height": 4,
+    "chartType": "line",
+    "category": "topic",
+    "categoryType": "msg",
+    "xAxisType": "time",
+    "xAxisProperty": "",
+    "xAxisPropertyType": "timestamp",
+    "yAxisProperty": "payload",
+    "yAxisPropertyType": "msg",
+    "action": "append",
+    "removeOlder": 72,
+    "removeOlderUnit": "3600",
+    "removeOlderPoints": 10000,
+    "colors": [
+      "#0064a4"
+    ],
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "2900c1d2e3b40114",
+    "type": "ui-text",
+    "z": "2900c1d2e3b40001",
+    "x": 650,
+    "y": 225,
+    "group": "2900c1d2e3b40013",
+    "order": 3,
+    "width": 6,
+    "height": 1,
+    "label": "Cooling recommendation",
+    "value": "payload",
+    "valueType": "msg",
+    "layout": "row-spread",
+    "wrapText": true,
+    "wires": []
+  },
+  {
+    "id": "2900c1d2e3b40115",
+    "type": "file",
+    "z": "2900c1d2e3b40001",
+    "x": 680,
+    "y": 265,
+    "name": "Append room history",
+    "filename": "room-monitor-history.jsonl",
+    "filenameType": "str",
+    "appendNewline": true,
+    "createDir": false,
+    "overwriteFile": "false",
+    "encoding": "utf8",
+    "wires": [
+      []
+    ]
+  }
+]
