@@ -13,11 +13,25 @@ Power the ESP32 DevKit V1 over 5 V USB. Connect the sensor, display, button and 
 | Green button | GPIO 32 to GND. Firmware enables the internal pullup. |
 | Red LED | GPIO 2 through a current limiting resistor to the LED anode. LED cathode to GND. |
 
+## Set up your own network and broker
+
+The repository contains the firmware, dashboard flow and a public CA certificate for checking the broker. To run your own copy, use your own 2.4 GHz WiFi network or compatible phone hotspot, and your own EMQX Serverless deployment. Both the ESP32 and the computer running Node-RED need internet access.
+
+Create two MQTT logins on that deployment. These are client logins created in EMQX, separate from your EMQX Cloud account.
+
+| What | Where to enter it |
+| --- | --- |
+| WiFi name and network or hotspot password | ESP32 Serial Monitor during provisioning. |
+| EMQX hostname and MQTT device login | ESP32 Serial Monitor. Use just the hostname, without a scheme or port. The device publishes temperature and status. |
+| Same EMQX hostname and a separate MQTT dashboard login | Node-RED broker configuration. The dashboard subscribes to temperature and status. This login connects Node-RED to EMQX. It does not sign you in to the browser dashboard. |
+
+If you configure topic permissions, allow the device login to publish to `iot/T29/room/telemetry` and `iot/T29/room/status`, including its Last Will. Allow the dashboard login to subscribe to those same topics. Use the same topic names in the firmware and flow. If you change `TEAM_ID` in `src/main.cpp`, change the two MQTT input topics in Node-RED to match. Keep passwords in the board's local settings and Node-RED's local credentials, outside the repo.
+
 ## Build and upload
 
 1. Open this folder in VS Code with PlatformIO installed.
 2. Connect the ESP32 with a USB data cable. Run `pio run` to build and `pio run -t upload` to upload, or use the Build and Upload buttons in PlatformIO.
-3. Open Serial Monitor at 115200 baud with LF line endings. On a new board, enter the 2.4 GHz network name and password, EMQX broker host, and MQTT device username and password as prompted. Type `PROVISION` to change them on an existing board. Keep passwords out of Git and use distinct device and dashboard logins.
+3. Open Serial Monitor at 115200 baud with LF line endings. On a new board, use the prompts to enter the WiFi name and password, EMQX hostname, and MQTT device username and password. On an existing board, type `PROVISION` to change the settings. The board saves them locally across restarts.
 4. Check `STATUS` in Serial Monitor. The OLED shows the temperature and connection state. Turn off the monitor before uploading again.
 
 The ESP32 publishes to `iot/T29/room/telemetry` every 30 seconds with QoS 0. The retained `iot/T29/room/status` topic carries online status and the broker's offline Last Will with QoS 1. The board checks the broker certificate and synchronizes its clock before connecting. ESP MQTT handles keepalives and reconnects in a background task.
